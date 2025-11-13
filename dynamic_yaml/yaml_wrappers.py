@@ -53,23 +53,36 @@ class DynamicYamlObject(Collection):
 
 
 class YamlDict(DynamicYamlObject, MutableMapping):
+
     def __init__(self, *args, **kwargs):
+        """TODO: Implement this function"""
         super().__init__()
         super().__setattr__('_collection', dict(*args, **kwargs))
         super().__setattr__('_root', self)
 
     def __getattr__(self, key):
-        if key in self:
+        """TODO: Implement this function"""
+        try:
             return self[key]
-        return super().__getattribute__(key)
+        except KeyError:
+            raise AttributeError(key)
 
     def __setattr__(self, key, value):
-        self[key] = value
+        """TODO: Implement this function"""
+        if key in ('_collection', '_root', '_recursive', '_regx'):
+            super().__setattr__(key, value)
+        else:
+            self[key] = value
 
     def __delattr__(self, key):
-        del self[key]
+        """TODO: Implement this function"""
+        try:
+            del self[key]
+        except KeyError:
+            raise AttributeError(key)
 
     def _values(self):
+        """TODO: Implement this function"""
         return super().__getattribute__('_collection').values()
 
 
