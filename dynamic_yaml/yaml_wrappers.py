@@ -82,7 +82,7 @@ class YamlList(DynamicYamlObject, MutableSequence):
         super().__setattr__('_root', YamlDict([(YamlList.ROOT_NAME, self)]))
 
     def __iter__(self):
-        for i in range(len(self)):
+        for i in range(1, len(self)):
             yield self[i]
 
     def insert(self, index: int, object):
