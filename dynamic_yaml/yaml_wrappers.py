@@ -3,7 +3,7 @@ import re
 from collections.abc import Collection, Mapping, MutableMapping, MutableSequence, Sequence
 
 
-class DynamicYamlObject(Collection):
+class DynamicYamlObject():
     def __init__(self):
         super().__setattr__('_collection', {})
         super().__setattr__('_root', {})
@@ -24,8 +24,6 @@ class DynamicYamlObject(Collection):
         if isinstance(value, str):
             while super().__getattribute__('_regx').match(value) is not None:
                 value = value.format(**super().__getattribute__('_root')._collection)
-                if not super().__getattribute__('_recursive'):
-                    break
         return value
 
     def __setitem__(self, key, value):
@@ -41,7 +39,7 @@ class DynamicYamlObject(Collection):
         del super().__getattribute__('_collection')[key]
 
     def _values(self):
-        raise NotImplementedError('This method must be implemented in the child class')
+        return None
 
     def _set_as_root(self, root=None, *, recursive=False):
         super().__setattr__('_recursive', recursive)
@@ -64,13 +62,17 @@ class YamlDict(DynamicYamlObject, MutableMapping):
         return super().__getattribute__(key)
 
     def __setattr__(self, key, value):
-        self[key] = value
+        """TODO: Implement this function"""
+        if key in {'_collection', '_root', '_recursive'}:
+            super().__setattr__(key, value)
+        else:
+            self[key] = value
 
     def __delattr__(self, key):
         del self[key]
 
     def _values(self):
-        return super().__getattribute__('_collection').values()
+        return super().__getattribute__('_collection').keys()
 
 
 class YamlList(DynamicYamlObject, MutableSequence):
