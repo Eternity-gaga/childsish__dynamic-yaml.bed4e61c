@@ -38,6 +38,7 @@ def load(stream, loader=DynamicYamlLoader, recursive=False):
 
 
 def dump(data, *args, **kwargs):
+    """TODO: Implement this function"""
     return yaml.dump(data, *args, **kwargs)
 
 
