@@ -32,9 +32,6 @@ class DynamicYamlObject(Collection):
         if isinstance(value, Mapping) and not isinstance(value, YamlDict):
             value = YamlDict(value)
             value._set_as_root(super().__getattribute__('_root'))
-        elif isinstance(value, Sequence) and not isinstance(value, (str, YamlList)):
-            value = YamlList(value)
-            value._set_as_root(super().__getattribute__('_root'))
         super().__getattribute__('_collection')[key] = value
 
     def __delitem__(self, key):
