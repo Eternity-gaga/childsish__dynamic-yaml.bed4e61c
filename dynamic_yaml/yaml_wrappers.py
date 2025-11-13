@@ -67,7 +67,11 @@ class YamlDict(DynamicYamlObject, MutableMapping):
         self[key] = value
 
     def __delattr__(self, key):
-        del self[key]
+        """TODO: Implement this function"""
+        if key in self:
+            del self[key]
+        else:
+            raise AttributeError(f"'{self.__class__.__name__}' object has no attribute '{key}'")
 
     def _values(self):
         return super().__getattribute__('_collection').values()
