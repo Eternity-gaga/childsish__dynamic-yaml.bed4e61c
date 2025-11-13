@@ -86,7 +86,15 @@ class YamlList(DynamicYamlObject, MutableSequence):
             yield self[i]
 
     def insert(self, index: int, object):
-        super().__getattribute__('_collection').insert(index, object)
+        """TODO: Implement this function"""
+        collection = super().__getattribute__('_collection')
+        if isinstance(object, Mapping) and not isinstance(object, YamlDict):
+            object = YamlDict(object)
+            object._set_as_root(super().__getattribute__('_root'))
+        elif isinstance(object, Sequence) and not isinstance(object, (str, YamlList)):
+            object = YamlList(object)
+            object._set_as_root(super().__getattribute__('_root'))
+        collection.insert(index, object)
 
     def _values(self):
         return super().__getattribute__('_collection')
