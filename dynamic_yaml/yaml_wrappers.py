@@ -64,7 +64,11 @@ class YamlDict(DynamicYamlObject, MutableMapping):
         return super().__getattribute__(key)
 
     def __setattr__(self, key, value):
-        self[key] = value
+        """TODO: Implement this function"""
+        if key in {'_collection', '_root', '_recursive'}:
+            super().__setattr__(key, value)
+        else:
+            self[key] = value
 
     def __delattr__(self, key):
         del self[key]
@@ -89,4 +93,5 @@ class YamlList(DynamicYamlObject, MutableSequence):
         super().__getattribute__('_collection').insert(index, object)
 
     def _values(self):
+        """TODO: Implement this function"""
         return super().__getattribute__('_collection')
