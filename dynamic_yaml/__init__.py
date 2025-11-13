@@ -32,9 +32,8 @@ def add_wrappers(loader: Type[DynamicYamlLoader]):
 
 
 def load(stream, loader=DynamicYamlLoader, recursive=False):
-    result = yaml.load(stream, Loader=loader)
-    result._set_as_root(recursive=recursive)
-    return result
+    """TODO: Implement this function"""
+    return yaml.load(stream, Loader=loader)
 
 
 def dump(data, *args, **kwargs):
