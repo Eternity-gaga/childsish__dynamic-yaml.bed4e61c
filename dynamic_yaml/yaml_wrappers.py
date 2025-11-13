@@ -20,12 +20,14 @@ class DynamicYamlObject(Collection):
         return len(super().__getattribute__('_collection'))
 
     def __getitem__(self, key):
+        """TODO: Implement this function"""
         value = super().__getattribute__('_collection')[key]
-        if isinstance(value, str):
-            while super().__getattribute__('_regx').match(value) is not None:
-                value = value.format(**super().__getattribute__('_root')._collection)
-                if not super().__getattribute__('_recursive'):
-                    break
+        if isinstance(value, Mapping) and not isinstance(value, YamlDict):
+            value = YamlDict(value)
+            value._set_as_root(super().__getattribute__('_root'), recursive=super().__getattribute__('_recursive'))
+        elif isinstance(value, Sequence) and not isinstance(value, (str, YamlList)):
+            value = YamlList(value)
+            value._set_as_root(super().__getattribute__('_root'), recursive=super().__getattribute__('_recursive'))
         return value
 
     def __setitem__(self, key, value):
