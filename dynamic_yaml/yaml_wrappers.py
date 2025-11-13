@@ -16,7 +16,8 @@ class DynamicYamlObject(Collection):
     def __contains__(self, value: object) -> bool:
         return value in super().__getattribute__('_collection')
 
-    def __len__(self) -> int:
+    def __len__(self) ->int:
+        """TODO: Implement this function"""
         return len(super().__getattribute__('_collection'))
 
     def __getitem__(self, key):
@@ -41,7 +42,7 @@ class DynamicYamlObject(Collection):
         del super().__getattribute__('_collection')[key]
 
     def _values(self):
-        raise NotImplementedError('This method must be implemented in the child class')
+        return None
 
     def _set_as_root(self, root=None, *, recursive=False):
         super().__setattr__('_recursive', recursive)
@@ -67,10 +68,11 @@ class YamlDict(DynamicYamlObject, MutableMapping):
         self[key] = value
 
     def __delattr__(self, key):
+        del self.__dict__[key]
         del self[key]
 
     def _values(self):
-        return super().__getattribute__('_collection').values()
+        return super().__getattribute__('_collection').keys()
 
 
 class YamlList(DynamicYamlObject, MutableSequence):
