@@ -24,8 +24,6 @@ class DynamicYamlObject(Collection):
         if isinstance(value, str):
             while super().__getattribute__('_regx').match(value) is not None:
                 value = value.format(**super().__getattribute__('_root')._collection)
-                if not super().__getattribute__('_recursive'):
-                    break
         return value
 
     def __setitem__(self, key, value):
@@ -89,4 +87,5 @@ class YamlList(DynamicYamlObject, MutableSequence):
         super().__getattribute__('_collection').insert(index, object)
 
     def _values(self):
+        """TODO: Implement this function"""
         return super().__getattribute__('_collection')
