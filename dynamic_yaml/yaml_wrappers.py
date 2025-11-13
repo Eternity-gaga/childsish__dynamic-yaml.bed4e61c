@@ -22,10 +22,7 @@ class DynamicYamlObject(Collection):
     def __getitem__(self, key):
         value = super().__getattribute__('_collection')[key]
         if isinstance(value, str):
-            while super().__getattribute__('_regx').match(value) is not None:
-                value = value.format(**super().__getattribute__('_root')._collection)
-                if not super().__getattribute__('_recursive'):
-                    break
+            pass
         return value
 
     def __setitem__(self, key, value):
