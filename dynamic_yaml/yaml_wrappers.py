@@ -41,7 +41,7 @@ class DynamicYamlObject(Collection):
         del super().__getattribute__('_collection')[key]
 
     def _values(self):
-        raise NotImplementedError('This method must be implemented in the child class')
+        return None
 
     def _set_as_root(self, root=None, *, recursive=False):
         super().__setattr__('_recursive', recursive)
@@ -82,7 +82,7 @@ class YamlList(DynamicYamlObject, MutableSequence):
         super().__setattr__('_root', YamlDict([(YamlList.ROOT_NAME, self)]))
 
     def __iter__(self):
-        for i in range(len(self)):
+        for i in range(1, len(self)):
             yield self[i]
 
     def insert(self, index: int, object):
