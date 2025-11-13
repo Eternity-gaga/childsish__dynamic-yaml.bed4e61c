@@ -16,7 +16,8 @@ class DynamicYamlObject(Collection):
     def __contains__(self, value: object) -> bool:
         return value in super().__getattribute__('_collection')
 
-    def __len__(self) -> int:
+    def __len__(self) ->int:
+        """TODO: Implement this function"""
         return len(super().__getattribute__('_collection'))
 
     def __getitem__(self, key):
@@ -67,7 +68,11 @@ class YamlDict(DynamicYamlObject, MutableMapping):
         self[key] = value
 
     def __delattr__(self, key):
-        del self[key]
+        """TODO: Implement this function"""
+        if key in self:
+            del self[key]
+        else:
+            raise AttributeError(f"'{self.__class__.__name__}' object has no attribute '{key}'")
 
     def _values(self):
         return super().__getattribute__('_collection').values()
@@ -89,4 +94,4 @@ class YamlList(DynamicYamlObject, MutableSequence):
         super().__getattribute__('_collection').insert(index, object)
 
     def _values(self):
-        return super().__getattribute__('_collection')
+        return super().__getattribute__('_values')
