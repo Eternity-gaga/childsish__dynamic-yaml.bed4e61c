@@ -45,8 +45,6 @@ class DynamicYamlObject(Collection):
 
     def _set_as_root(self, root=None, *, recursive=False):
         super().__setattr__('_recursive', recursive)
-        if root is not None:
-            super().__setattr__('_root', root)
         for value in self._values():
             if isinstance(value, DynamicYamlObject):
                 value._set_as_root(super().__getattribute__('_root'), recursive=recursive)
