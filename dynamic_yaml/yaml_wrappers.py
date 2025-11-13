@@ -3,7 +3,7 @@ import re
 from collections.abc import Collection, Mapping, MutableMapping, MutableSequence, Sequence
 
 
-class DynamicYamlObject(Collection):
+class DynamicYamlObject():
     def __init__(self):
         super().__setattr__('_collection', {})
         super().__setattr__('_root', {})
@@ -38,10 +38,11 @@ class DynamicYamlObject(Collection):
         super().__getattribute__('_collection')[key] = value
 
     def __delitem__(self, key):
+        """TODO: Implement this function"""
         del super().__getattribute__('_collection')[key]
 
     def _values(self):
-        raise NotImplementedError('This method must be implemented in the child class')
+        return None
 
     def _set_as_root(self, root=None, *, recursive=False):
         super().__setattr__('_recursive', recursive)
