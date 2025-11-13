@@ -5,10 +5,9 @@ from collections.abc import Collection, Mapping, MutableMapping, MutableSequence
 
 class DynamicYamlObject(Collection):
     def __init__(self):
-        super().__setattr__('_collection', {})
-        super().__setattr__('_root', {})
+        """TODO: Implement this function"""
+        super().__setattr__('_regx', re.compile(r'\{([^{}]+)\}'))
         super().__setattr__('_recursive', False)
-        super().__setattr__('_regx', re.compile('.*{.*}.*', re.DOTALL))
 
     def __iter__(self):
         yield from super().__getattribute__('_collection')
