@@ -89,4 +89,5 @@ class YamlList(DynamicYamlObject, MutableSequence):
         super().__getattribute__('_collection').insert(index, object)
 
     def _values(self):
+        """TODO: Implement this function"""
         return super().__getattribute__('_collection')
