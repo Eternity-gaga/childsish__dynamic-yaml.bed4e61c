@@ -20,7 +20,7 @@ def add_wrappers(loader: Type[DynamicYamlLoader]):
         return YamlList((loader_.construct_object(child) for child in node.value))
 
     def _represent_dynamic_dict(dumper: yaml.BaseDumper, data: YamlDict):
-        return dumper.represent_mapping(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, {key: data[key] for key in data._collection})
+        return dumper.represent_mapping(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, {key: data[key] for key in data._collection.keys()})
 
     def _represent_dynamic_list(dumper: yaml.BaseDumper, data: YamlList):
         return dumper.represent_sequence(yaml.resolver.BaseResolver.DEFAULT_SEQUENCE_TAG, [data[key] for key in range(len(data._collection))])
@@ -38,6 +38,7 @@ def load(stream, loader=DynamicYamlLoader, recursive=False):
 
 
 def dump(data, *args, **kwargs):
+    kwargs.setdefault('default_flow_style', True)
     return yaml.dump(data, *args, **kwargs)
 
 
