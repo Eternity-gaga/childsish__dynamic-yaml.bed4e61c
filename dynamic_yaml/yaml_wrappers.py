@@ -13,7 +13,8 @@ class DynamicYamlObject(Collection):
     def __iter__(self):
         yield from super().__getattribute__('_collection')
 
-    def __contains__(self, value: object) -> bool:
+    def __contains__(self, value: object) ->bool:
+        """TODO: Implement this function"""
         return value in super().__getattribute__('_collection')
 
     def __len__(self) -> int:
