@@ -59,9 +59,12 @@ class YamlDict(DynamicYamlObject, MutableMapping):
         super().__setattr__('_root', self)
 
     def __getattr__(self, key):
-        if key in self:
-            return self[key]
-        return super().__getattribute__(key)
+        try:
+            return super().__getattribute__(key)
+        except AttributeError:
+            if key in self:
+                return self[key]
+            raise
 
     def __setattr__(self, key, value):
         self[key] = value
