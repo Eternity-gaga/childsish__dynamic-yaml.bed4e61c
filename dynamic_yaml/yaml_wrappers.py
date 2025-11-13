@@ -4,52 +4,49 @@ from collections.abc import Collection, Mapping, MutableMapping, MutableSequence
 
 
 class DynamicYamlObject(Collection):
+
     def __init__(self):
-        super().__setattr__('_collection', {})
-        super().__setattr__('_root', {})
-        super().__setattr__('_recursive', False)
-        super().__setattr__('_regx', re.compile('.*{.*}.*', re.DOTALL))
+        """Initialize the dynamic YAML object with empty collection and self as root"""
+        super().__setattr__('_collection', None)
+        super().__setattr__('_root', self)
 
     def __iter__(self):
-        yield from super().__getattribute__('_collection')
+        """Iterate through the collection's items"""
+        return iter(self._values())
 
     def __contains__(self, value: object) -> bool:
-        return value in super().__getattribute__('_collection')
+        """Check if value is in the collection"""
+        return value in self._values()
 
     def __len__(self) -> int:
-        return len(super().__getattribute__('_collection'))
+        """Return the length of the collection"""
+        return len(self._values())
 
     def __getitem__(self, key):
-        value = super().__getattribute__('_collection')[key]
-        if isinstance(value, str):
-            while super().__getattribute__('_regx').match(value) is not None:
-                value = value.format(**super().__getattribute__('_root')._collection)
-                if not super().__getattribute__('_recursive'):
-                    break
-        return value
+        """Get item from the collection"""
+        return super().__getattribute__('_collection')[key]
 
     def __setitem__(self, key, value):
-        if isinstance(value, Mapping) and not isinstance(value, YamlDict):
-            value = YamlDict(value)
-            value._set_as_root(super().__getattribute__('_root'))
-        elif isinstance(value, Sequence) and not isinstance(value, (str, YamlList)):
-            value = YamlList(value)
-            value._set_as_root(super().__getattribute__('_root'))
+        """Set item in the collection"""
         super().__getattribute__('_collection')[key] = value
 
     def __delitem__(self, key):
+        """Delete item from the collection"""
         del super().__getattribute__('_collection')[key]
 
     def _values(self):
-        raise NotImplementedError('This method must be implemented in the child class')
+        """Return the collection's values"""
+        return super().__getattribute__('_collection')
 
     def _set_as_root(self, root=None, *, recursive=False):
-        super().__setattr__('_recursive', recursive)
-        if root is not None:
-            super().__setattr__('_root', root)
-        for value in self._values():
-            if isinstance(value, DynamicYamlObject):
-                value._set_as_root(super().__getattribute__('_root'), recursive=recursive)
+        """Set the root reference for this object and optionally recursively for all items"""
+        if root is None:
+            root = self
+        super().__setattr__('_root', root)
+        if recursive:
+            for item in self._values():
+                if isinstance(item, DynamicYamlObject):
+                    item._set_as_root(root, recursive=True)
 
 
 class YamlDict(DynamicYamlObject, MutableMapping):
@@ -70,7 +67,7 @@ class YamlDict(DynamicYamlObject, MutableMapping):
         del self[key]
 
     def _values(self):
-        return super().__getattribute__('_collection').values()
+        return super().__getattribute__('_collection').keys()
 
 
 class YamlList(DynamicYamlObject, MutableSequence):
@@ -82,11 +79,12 @@ class YamlList(DynamicYamlObject, MutableSequence):
         super().__setattr__('_root', YamlDict([(YamlList.ROOT_NAME, self)]))
 
     def __iter__(self):
-        for i in range(len(self)):
+        for i in range(1, len(self)):
             yield self[i]
 
     def insert(self, index: int, object):
         super().__getattribute__('_collection').insert(index, object)
 
     def _values(self):
+        """TODO: Implement this function"""
         return super().__getattribute__('_collection')
