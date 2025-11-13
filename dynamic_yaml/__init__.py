@@ -38,6 +38,7 @@ def load(stream, loader=DynamicYamlLoader, recursive=False):
 
 
 def dump(data, *args, **kwargs):
+    kwargs.setdefault('default_flow_style', True)
     return yaml.dump(data, *args, **kwargs)
 
 
