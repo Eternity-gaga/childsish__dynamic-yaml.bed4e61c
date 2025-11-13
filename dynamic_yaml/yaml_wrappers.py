@@ -4,20 +4,17 @@ from collections.abc import Collection, Mapping, MutableMapping, MutableSequence
 
 
 class DynamicYamlObject(Collection):
+
+    def __len__(self) -> int:
+        return len(super().__getattribute__('_collection'))
     def __init__(self):
         super().__setattr__('_collection', {})
         super().__setattr__('_root', {})
         super().__setattr__('_recursive', False)
         super().__setattr__('_regx', re.compile('.*{.*}.*', re.DOTALL))
 
-    def __iter__(self):
-        yield from super().__getattribute__('_collection')
-
-    def __contains__(self, value: object) -> bool:
-        return value in super().__getattribute__('_collection')
-
-    def __len__(self) -> int:
-        return len(super().__getattribute__('_collection'))
+    def _values(self):
+        raise NotImplementedError('This method must be implemented in the child class')
 
     def __getitem__(self, key):
         value = super().__getattribute__('_collection')[key]
@@ -37,12 +34,6 @@ class DynamicYamlObject(Collection):
             value._set_as_root(super().__getattribute__('_root'))
         super().__getattribute__('_collection')[key] = value
 
-    def __delitem__(self, key):
-        del super().__getattribute__('_collection')[key]
-
-    def _values(self):
-        raise NotImplementedError('This method must be implemented in the child class')
-
     def _set_as_root(self, root=None, *, recursive=False):
         super().__setattr__('_recursive', recursive)
         if root is not None:
@@ -50,6 +41,15 @@ class DynamicYamlObject(Collection):
         for value in self._values():
             if isinstance(value, DynamicYamlObject):
                 value._set_as_root(super().__getattribute__('_root'), recursive=recursive)
+
+    def __iter__(self):
+        yield from super().__getattribute__('_collection')
+
+    def __contains__(self, value: object) -> bool:
+        return value in super().__getattribute__('_collection')
+
+    def __delitem__(self, key):
+        del super().__getattribute__('_collection')[key]
 
 
 class YamlDict(DynamicYamlObject, MutableMapping):
@@ -67,6 +67,7 @@ class YamlDict(DynamicYamlObject, MutableMapping):
         self[key] = value
 
     def __delattr__(self, key):
+        del self.__dict__[key]
         del self[key]
 
     def _values(self):
