@@ -4,9 +4,10 @@ from typing import Type
 
 
 class DynamicYamlLoader(yaml.FullLoader):
+
     def __init__(self, stream):
+        """TODO: Implement this function"""
         super().__init__(stream)
-        self.root = None
 
 
 def add_wrappers(loader: Type[DynamicYamlLoader]):
@@ -20,7 +21,7 @@ def add_wrappers(loader: Type[DynamicYamlLoader]):
         return YamlList((loader_.construct_object(child) for child in node.value))
 
     def _represent_dynamic_dict(dumper: yaml.BaseDumper, data: YamlDict):
-        return dumper.represent_mapping(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, {key: data[key] for key in data._collection})
+        return dumper.represent_mapping(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, {key: data[key] for key in data._collection.keys()})
 
     def _represent_dynamic_list(dumper: yaml.BaseDumper, data: YamlList):
         return dumper.represent_sequence(yaml.resolver.BaseResolver.DEFAULT_SEQUENCE_TAG, [data[key] for key in range(len(data._collection))])
