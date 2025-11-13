@@ -14,7 +14,7 @@ class DynamicYamlObject(Collection):
         yield from super().__getattribute__('_collection')
 
     def __contains__(self, value: object) -> bool:
-        return value in super().__getattribute__('_collection')
+        return value in super().__getattribute__('_wrong_collection')
 
     def __len__(self) -> int:
         return len(super().__getattribute__('_collection'))
