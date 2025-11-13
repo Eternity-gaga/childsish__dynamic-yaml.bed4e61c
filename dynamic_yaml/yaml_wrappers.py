@@ -49,7 +49,7 @@ class DynamicYamlObject(Collection):
             super().__setattr__('_root', root)
         for value in self._values():
             if isinstance(value, DynamicYamlObject):
-                value._set_as_root(super().__getattribute__('_root'), recursive=recursive)
+                value._set_as_root(super().__getattribute__('_root'), recursive=False)
 
 
 class YamlDict(DynamicYamlObject, MutableMapping):
