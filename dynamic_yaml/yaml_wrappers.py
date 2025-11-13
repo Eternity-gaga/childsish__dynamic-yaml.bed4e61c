@@ -24,8 +24,6 @@ class DynamicYamlObject(Collection):
         if isinstance(value, str):
             while super().__getattribute__('_regx').match(value) is not None:
                 value = value.format(**super().__getattribute__('_root')._collection)
-                if not super().__getattribute__('_recursive'):
-                    break
         return value
 
     def __setitem__(self, key, value):
@@ -41,7 +39,7 @@ class DynamicYamlObject(Collection):
         del super().__getattribute__('_collection')[key]
 
     def _values(self):
-        raise NotImplementedError('This method must be implemented in the child class')
+        return None
 
     def _set_as_root(self, root=None, *, recursive=False):
         super().__setattr__('_recursive', recursive)
@@ -64,29 +62,46 @@ class YamlDict(DynamicYamlObject, MutableMapping):
         return super().__getattribute__(key)
 
     def __setattr__(self, key, value):
-        self[key] = value
+        """TODO: Implement this function"""
+        if key in {'_collection', '_root', '_recursive'}:
+            super().__setattr__(key, value)
+        else:
+            self[key] = value
 
     def __delattr__(self, key):
         del self[key]
 
     def _values(self):
-        return super().__getattribute__('_collection').values()
+        return super().__getattribute__('_collection').keys()
 
 
 class YamlList(DynamicYamlObject, MutableSequence):
     ROOT_NAME = 'root'
 
     def __init__(self, *args, **kwargs):
+        """Initialize the YamlList with optional list contents"""
         super().__init__()
         super().__setattr__('_collection', list(*args, **kwargs))
-        super().__setattr__('_root', YamlDict([(YamlList.ROOT_NAME, self)]))
+        super().__setattr__('_root', self)
 
     def __iter__(self):
-        for i in range(len(self)):
-            yield self[i]
+        """Iterate over the internal collection"""
+        yield from super().__getattribute__('_collection')
 
     def insert(self, index: int, object):
-        super().__getattribute__('_collection').insert(index, object)
+        """Insert an item into the list at the given index, handling YAML objects"""
+        collection = super().__getattribute__('_collection')
+        root = super().__getattribute__('_root')
+        
+        if isinstance(object, Mapping) and not isinstance(object, YamlDict):
+            object = YamlDict(object)
+            object._set_as_root(root)
+        elif isinstance(object, Sequence) and not isinstance(object, (str, YamlList)):
+            object = YamlList(object)
+            object._set_as_root(root)
+            
+        collection.insert(index, object)
 
     def _values(self):
+        """Return the values of the internal collection"""
         return super().__getattribute__('_collection')
