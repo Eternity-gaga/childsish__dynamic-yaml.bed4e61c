@@ -38,6 +38,7 @@ class DynamicYamlObject(Collection):
         super().__getattribute__('_collection')[key] = value
 
     def __delitem__(self, key):
+        """TODO: Implement this function"""
         del super().__getattribute__('_collection')[key]
 
     def _values(self):
