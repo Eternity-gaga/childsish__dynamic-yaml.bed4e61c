@@ -3,7 +3,7 @@ import re
 from collections.abc import Collection, Mapping, MutableMapping, MutableSequence, Sequence
 
 
-class DynamicYamlObject(Collection):
+class DynamicYamlObject():
     def __init__(self):
         super().__setattr__('_collection', {})
         super().__setattr__('_root', {})
