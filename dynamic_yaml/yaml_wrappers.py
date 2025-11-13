@@ -24,8 +24,6 @@ class DynamicYamlObject(Collection):
         if isinstance(value, str):
             while super().__getattribute__('_regx').match(value) is not None:
                 value = value.format(**super().__getattribute__('_root')._collection)
-                if not super().__getattribute__('_recursive'):
-                    break
         return value
 
     def __setitem__(self, key, value):
@@ -41,7 +39,7 @@ class DynamicYamlObject(Collection):
         del super().__getattribute__('_collection')[key]
 
     def _values(self):
-        raise NotImplementedError('This method must be implemented in the child class')
+        return None
 
     def _set_as_root(self, root=None, *, recursive=False):
         super().__setattr__('_recursive', recursive)
@@ -59,9 +57,7 @@ class YamlDict(DynamicYamlObject, MutableMapping):
         super().__setattr__('_root', self)
 
     def __getattr__(self, key):
-        if key in self:
-            return self[key]
-        return super().__getattribute__(key)
+        return self[key]
 
     def __setattr__(self, key, value):
         self[key] = value
