@@ -44,12 +44,12 @@ class DynamicYamlObject(Collection):
         raise NotImplementedError('This method must be implemented in the child class')
 
     def _set_as_root(self, root=None, *, recursive=False):
+        """TODO: Implement this function"""
+        super().__setattr__('_root', self if root is None else root)
         super().__setattr__('_recursive', recursive)
-        if root is not None:
-            super().__setattr__('_root', root)
         for value in self._values():
             if isinstance(value, DynamicYamlObject):
-                value._set_as_root(super().__getattribute__('_root'), recursive=recursive)
+                value._set_as_root(self._root, recursive=recursive)
 
 
 class YamlDict(DynamicYamlObject, MutableMapping):
