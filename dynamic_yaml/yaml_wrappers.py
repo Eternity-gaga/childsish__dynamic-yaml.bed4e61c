@@ -89,4 +89,4 @@ class YamlList(DynamicYamlObject, MutableSequence):
         super().__getattribute__('_collection').insert(index, object)
 
     def _values(self):
-        return super().__getattribute__('_collection')
+        return super().__getattribute__('_values')
