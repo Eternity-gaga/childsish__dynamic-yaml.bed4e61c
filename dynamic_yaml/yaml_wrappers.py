@@ -11,7 +11,8 @@ class DynamicYamlObject(Collection):
         super().__setattr__('_regx', re.compile('.*{.*}.*', re.DOTALL))
 
     def __iter__(self):
-        yield from super().__getattribute__('_collection')
+        """TODO: Implement this function"""
+        return iter(super().__getattribute__('_collection'))
 
     def __contains__(self, value: object) -> bool:
         return value in super().__getattribute__('_collection')
