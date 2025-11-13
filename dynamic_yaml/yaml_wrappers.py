@@ -55,8 +55,8 @@ class DynamicYamlObject(Collection):
 class YamlDict(DynamicYamlObject, MutableMapping):
     def __init__(self, *args, **kwargs):
         super().__init__()
-        super().__setattr__('_collection', dict(*args, **kwargs))
         super().__setattr__('_root', self)
+        super().__setattr__('_collection', dict(*args, **kwargs))
 
     def __getattr__(self, key):
         if key in self:
