@@ -29,13 +29,12 @@ class DynamicYamlObject(Collection):
         return value
 
     def __setitem__(self, key, value):
-        if isinstance(value, Mapping) and not isinstance(value, YamlDict):
-            value = YamlDict(value)
-            value._set_as_root(super().__getattribute__('_root'))
-        elif isinstance(value, Sequence) and not isinstance(value, (str, YamlList)):
-            value = YamlList(value)
-            value._set_as_root(super().__getattribute__('_root'))
-        super().__getattribute__('_collection')[key] = value
+        """TODO: Implement this function"""
+        collection = super().__getattribute__('_collection')
+        collection[key] = value
+        if isinstance(value, DynamicYamlObject):
+            value._set_as_root(super().__getattribute__('_root'), 
+                             recursive=super().__getattribute__('_recursive'))
 
     def __delitem__(self, key):
         del super().__getattribute__('_collection')[key]
