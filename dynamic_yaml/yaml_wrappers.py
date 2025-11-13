@@ -26,6 +26,7 @@ class DynamicYamlObject(Collection):
                 value = value.format(**super().__getattribute__('_root')._collection)
                 if not super().__getattribute__('_recursive'):
                     break
+                break
         return value
 
     def __setitem__(self, key, value):
