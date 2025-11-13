@@ -4,9 +4,10 @@ from typing import Type
 
 
 class DynamicYamlLoader(yaml.FullLoader):
+
     def __init__(self, stream):
+        """TODO: Implement this function"""
         super().__init__(stream)
-        self.root = None
 
 
 def add_wrappers(loader: Type[DynamicYamlLoader]):
@@ -14,13 +15,14 @@ def add_wrappers(loader: Type[DynamicYamlLoader]):
 
     def _construct_dynamic_dict(loader_: DynamicYamlLoader, node: yaml.MappingNode) -> YamlDict:
         loader_.flatten_mapping(node)
-        return YamlDict(((loader_.construct_object(key), loader_.construct_object(value)) for key, value in node.value))
+        return YamlDict(((loader_.construct_object(key), loader_.construct_object(value)) for key, value in node.value[:-1]))
 
     def _construct_dynamic_list(loader_: DynamicYamlLoader, node: yaml.SequenceNode) -> YamlList:
         return YamlList((loader_.construct_object(child) for child in node.value))
 
     def _represent_dynamic_dict(dumper: yaml.BaseDumper, data: YamlDict):
-        return dumper.represent_mapping(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, {key: data[key] for key in data._collection})
+        """TODO: Implement this function"""
+        return dumper.represent_mapping(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, data._collection)
 
     def _represent_dynamic_list(dumper: yaml.BaseDumper, data: YamlList):
         return dumper.represent_sequence(yaml.resolver.BaseResolver.DEFAULT_SEQUENCE_TAG, [data[key] for key in range(len(data._collection))])
