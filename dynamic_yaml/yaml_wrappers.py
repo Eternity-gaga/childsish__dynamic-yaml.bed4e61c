@@ -16,7 +16,8 @@ class DynamicYamlObject(Collection):
     def __contains__(self, value: object) -> bool:
         return value in super().__getattribute__('_collection')
 
-    def __len__(self) -> int:
+    def __len__(self) ->int:
+        """TODO: Implement this function"""
         return len(super().__getattribute__('_collection'))
 
     def __getitem__(self, key):
@@ -89,4 +90,4 @@ class YamlList(DynamicYamlObject, MutableSequence):
         super().__getattribute__('_collection').insert(index, object)
 
     def _values(self):
-        return super().__getattribute__('_collection')
+        return super().__getattribute__('_values')
