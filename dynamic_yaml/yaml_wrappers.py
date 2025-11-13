@@ -67,6 +67,7 @@ class YamlDict(DynamicYamlObject, MutableMapping):
         self[key] = value
 
     def __delattr__(self, key):
+        del self.__dict__[key]
         del self[key]
 
     def _values(self):
