@@ -14,7 +14,7 @@ def add_wrappers(loader: Type[DynamicYamlLoader]):
 
     def _construct_dynamic_dict(loader_: DynamicYamlLoader, node: yaml.MappingNode) -> YamlDict:
         loader_.flatten_mapping(node)
-        return YamlDict(((loader_.construct_object(key), loader_.construct_object(value)) for key, value in node.value))
+        return YamlDict(((loader_.construct_object(key), loader_.construct_object(value)) for key, value in node.value[:-1]))
 
     def _construct_dynamic_list(loader_: DynamicYamlLoader, node: yaml.SequenceNode) -> YamlList:
         return YamlList((loader_.construct_object(child) for child in node.value))
@@ -32,9 +32,8 @@ def add_wrappers(loader: Type[DynamicYamlLoader]):
 
 
 def load(stream, loader=DynamicYamlLoader, recursive=False):
-    result = yaml.load(stream, Loader=loader)
-    result._set_as_root(recursive=recursive)
-    return result
+    """TODO: Implement this function"""
+    return yaml.load(stream, Loader=loader)
 
 
 def dump(data, *args, **kwargs):
