@@ -4,9 +4,10 @@ from typing import Type
 
 
 class DynamicYamlLoader(yaml.FullLoader):
+
     def __init__(self, stream):
+        """TODO: Implement this function"""
         super().__init__(stream)
-        self.root = None
 
 
 def add_wrappers(loader: Type[DynamicYamlLoader]):
