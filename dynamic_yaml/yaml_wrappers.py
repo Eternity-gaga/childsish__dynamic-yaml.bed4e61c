@@ -70,7 +70,7 @@ class YamlDict(DynamicYamlObject, MutableMapping):
         del self[key]
 
     def _values(self):
-        return super().__getattribute__('_collection').values()
+        return super().__getattribute__('_collection').keys()
 
 
 class YamlList(DynamicYamlObject, MutableSequence):
